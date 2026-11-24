@@ -1,0 +1,462 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1673516928891123387
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8888968486153290701}
+  m_Layer: 0
+  m_Name: AttackColliders
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8888968486153290701
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1673516928891123387}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5769403939879447840}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6312836311447079627
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.68
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 180
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_Name
+      value: Enemy_Knife
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: bbf7f53c80d710545a1c2a8f66f7e1be, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8888968486153290701}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9144913383504905299}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8292580628957841999}
+    - targetCorrespondingSourceObject: {fileID: 3948933247560734027, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6213955875201214752}
+    - targetCorrespondingSourceObject: {fileID: 3948933247560734027, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6893359545202529113}
+    - targetCorrespondingSourceObject: {fileID: -4728426434207774260, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3488298086255791844}
+    - targetCorrespondingSourceObject: {fileID: -4728426434207774260, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3279098695385343541}
+    - targetCorrespondingSourceObject: {fileID: -1781356600409242780, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5041036590941836678}
+    - targetCorrespondingSourceObject: {fileID: -1781356600409242780, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1299911913210441818}
+    - targetCorrespondingSourceObject: {fileID: -9070493210130169274, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7466248247987444927}
+    - targetCorrespondingSourceObject: {fileID: -9070493210130169274, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7861410254205400490}
+    - targetCorrespondingSourceObject: {fileID: -290750445479886849, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1684114954694274126}
+    - targetCorrespondingSourceObject: {fileID: -290750445479886849, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 321518231378883806}
+    - targetCorrespondingSourceObject: {fileID: 2715566404302941441, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3484479746257750549}
+    - targetCorrespondingSourceObject: {fileID: 2715566404302941441, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4323571418471443495}
+  m_SourcePrefab: {fileID: 100100000, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+--- !u!1 &3201143643974923572 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -290750445479886849, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1684114954694274126
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3201143643974923572}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.3, z: 0.1}
+  m_Center: {x: 0, y: 0.1, z: 0}
+--- !u!114 &321518231378883806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3201143643974923572}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: RightForearm
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 1
+  - targetTag: Player
+    action: 0
+--- !u!1 &3520947056953969071 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -1781356600409242780, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &5041036590941836678
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3520947056953969071}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.2, y: 0.2, z: 0.2}
+  m_Center: {x: 0, y: 0.1, z: 0}
+--- !u!114 &1299911913210441818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3520947056953969071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: Head
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 1
+  - targetTag: Player
+    action: 2
+--- !u!4 &5769403939879447840 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &6162209988910827661 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -9070493210130169274, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &7466248247987444927
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6162209988910827661}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0.275, z: 0}
+--- !u!114 &7861410254205400490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6162209988910827661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: RightElbow
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 1
+  - targetTag: Player
+    action: 2
+--- !u!1 &6582814582445750170 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9144913383504905299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6582814582445750170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9df84020830410944b14354bba81ec10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovementController
+  player: {fileID: 0}
+  target: {fileID: 0}
+  turnSpeed: 8
+  minDistanceToPlayer: 1.2
+  targetArrivalDistance: 0.25
+  moveSpeed: 3
+  frontDotThreshold: 0.1
+  forwardSpeedParam: ForwardSpeed
+  animDampTime: 0.1
+--- !u!114 &8292580628957841999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6582814582445750170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cebf9147fade9f47953832576d8cda2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackController
+  enemySettings: {fileID: 0}
+  difficulty: 0
+  fallbackAttackDuration: 1
+  animator: {fileID: 0}
+--- !u!1 &7014038593835097984 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3948933247560734027, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &6213955875201214752
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7014038593835097984}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.3, z: 0.1}
+  m_Center: {x: 0, y: 0.1, z: 0}
+--- !u!114 &6893359545202529113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7014038593835097984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: LeftForearm
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 1
+  - targetTag: Player
+    action: 0
+--- !u!1 &7636682305041793799 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -4728426434207774260, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3488298086255791844
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7636682305041793799}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0.05, z: 0}
+--- !u!114 &3279098695385343541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7636682305041793799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: LeftHand
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 0
+  - targetTag: Player
+    action: 2
+--- !u!1 &8229222675798271946 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2715566404302941441, guid: edb599b91c65eb949ab1ec69c4f93ba7, type: 3}
+  m_PrefabInstance: {fileID: 6312836311447079627}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &3484479746257750549
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8229222675798271946}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 0
+  serializedVersion: 3
+  m_Size: {x: 0.1, y: 0.1, z: 0.1}
+  m_Center: {x: 0, y: 0.05, z: 0}
+--- !u!114 &4323571418471443495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8229222675798271946}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fac31a5141a730a4eb0419f904911da1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCollision
+  hitboxId: RightHand
+  hitboxCollider: {fileID: 0}
+  attackController: {fileID: 8292580628957841999}
+  tagActions:
+  - targetTag: Forearm
+    action: 0
+  - targetTag: Player
+    action: 2

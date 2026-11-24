@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: eb53dfff8f9a5574dbafee0d86457aef
+  - enabled: 1
+    path: Assets/Scenes/FightScene.unity
+    guid: bdaa3ebec8f245f4b8a4b9aca6b37c32
+  - enabled: 1
+    path: Assets/Scenes/Environments/Alley.unity
+    guid: 1aa9cca5bf967044894e33cb4ab7c2cf
+  - enabled: 1
+    path: Assets/Scenes/Environments/Void Deck.unity
+    guid: 5d790ed3b5ae68144a90ac869875537c
+  m_configObjects:
+    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: 43be1f8b0ce1a5e479fda0062c9f8031, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 63626a08a89059a4982a97ff49f8a078, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: 0bdd25a788c03624e8fba2959e95992e, type: 2}
+  m_UseUCBPForAssetBundles: 0
