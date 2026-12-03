@@ -14,14 +14,12 @@ public class EnvironmentLoader : MonoBehaviour
 
     private IEnumerator LoadFightAndEnvironmentRoutine(string fightSceneName, Level level)
     {
-        // 1. Load FightScene (replaces current scene)
         AsyncOperation fightLoad = SceneManager.LoadSceneAsync(fightSceneName, LoadSceneMode.Single);
         while (fightLoad != null && !fightLoad.isDone)
         {
             yield return null;
         }
 
-        // 2. Load the chosen environment additively
         string envSceneName = GetSceneNameForLevel(level);
         if (!string.IsNullOrEmpty(envSceneName))
         {
@@ -32,10 +30,11 @@ public class EnvironmentLoader : MonoBehaviour
             }
         }
 
-        // Let Start() methods in the newly loaded scenes run one frame if needed
         yield return null;
 
-        // 3. Notify listeners (such as EnemySpawner) that environment is ready
+        Scene targetScene = SceneManager.GetSceneByName(envSceneName);
+        SceneManager.SetActiveScene(targetScene);
+
         OnEnvironmentReady?.Invoke();
     }
 

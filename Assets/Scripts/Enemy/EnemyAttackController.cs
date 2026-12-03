@@ -18,6 +18,8 @@ public class EnemyAttackController : MonoBehaviour
 
     private float attackCooldownTime = 5.0f;
     private float chanceAttack = 0.0f; // Chance of ignoring block/interrupt
+    private int attacksBeforeInterrupt = 5; // Change of backing off 
+    private int attacksSinceInterrupt = 0;
 
     private int prevAttack = -1;
     private bool isAttacking;
@@ -25,6 +27,8 @@ public class EnemyAttackController : MonoBehaviour
     private Coroutine hitboxRoutine;
     private readonly List<EnemyCollision> hitboxes = new List<EnemyCollision>();
     private AttackDefinition[] activeAttacks;
+
+    public bool canLeave = false;
 
     private void Awake()
     {
@@ -34,6 +38,7 @@ public class EnemyAttackController : MonoBehaviour
         }
     }
 
+    // Setup enemy difficulty based on menu settings
     public void Initialize(EnemySettings settings, Difficulty selectedDifficulty)
     {
         enemySettings = settings;
@@ -92,6 +97,7 @@ public class EnemyAttackController : MonoBehaviour
         }
     }
 
+    // Choose a random new attack from pool of attacks, such that it won't repeat
     public void ChooseAttack()
     {
         if (isAttacking) return;
@@ -112,9 +118,11 @@ public class EnemyAttackController : MonoBehaviour
         }
     }
 
+    // Play selected attack
     private void StartAttack(AttackDefinition attack)
     {
         isAttacking = true;
+        attacksSinceInterrupt += 1;
 
         if (!string.IsNullOrEmpty(attack.animationTrigger))
         {
@@ -131,6 +139,7 @@ public class EnemyAttackController : MonoBehaviour
         ReplaceAttackRoutine(FallbackAttackTimeout(fallbackAttackDuration));
     }
 
+    // Timer before hitbox is made active
     private IEnumerator HitboxWindowRoutine(AttackDefinition attack)
     {
         if (attack.hitboxStartDelay > 0f)
@@ -151,6 +160,7 @@ public class EnemyAttackController : MonoBehaviour
         hitboxRoutine = null;
     }
 
+    // If player manages to block an attack, this is called
     public void HandleBlockedAttack()
     {
         if (!isAttacking) return;
@@ -163,6 +173,7 @@ public class EnemyAttackController : MonoBehaviour
         }
     }
 
+    // If player gets hit, this is called
     public void HandlePlayerHit()
     {
         if (!isAttacking) return;
@@ -186,7 +197,18 @@ public class EnemyAttackController : MonoBehaviour
     {
         isAttacking = false;
         StopHitboxWindow();
-        ScheduleNextAttack(attackCooldownTime);
+
+        // Check if its time for interrupt animation
+        if (attacksSinceInterrupt == attacksBeforeInterrupt)
+        {
+            animator.SetTrigger("Interrupt");
+            canLeave = true;
+            StartCoroutine(WaitInterrupt());
+        }
+        else
+        {
+            ScheduleNextAttack(attackCooldownTime);
+        }
     }
 
     private void StopHitboxWindow()
@@ -272,6 +294,14 @@ public class EnemyAttackController : MonoBehaviour
     {
         yield return new WaitForSeconds(duration);
         OnAttackAnimationFinished();
+    }
+
+    private IEnumerator WaitInterrupt()
+    {
+        yield return new WaitForSeconds(3.0f);
+        canLeave = false;
+        ScheduleNextAttack(attackCooldownTime);
+
     }
 
     private void ReplaceAttackRoutine(IEnumerator nextRoutine)
