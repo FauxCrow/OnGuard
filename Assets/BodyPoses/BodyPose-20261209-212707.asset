@@ -1,0 +1,688 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55ca4a17febb5bb4084ecb9e8cd230cc, type: 3}
+  m_Name: BodyPose-20261209-212707
+  m_EditorClassIdentifier: Oculus.Interaction::Oculus.Interaction.Body.PoseDetection.BodyPoseData
+  _serializedVersion: 1
+  _jointData:
+  - JointId: 0
+    ParentId: -1
+    PoseFromRoot:
+      position: {x: 0.092675686, y: -0.00000011920929, z: 0.14041859}
+      rotation: {x: -0, y: 0.021944288, z: 0, w: 0.9997592}
+    LocalPose:
+      position: {x: 0.092675686, y: -0.00000011920929, z: 0.14041859}
+      rotation: {x: -0, y: 0.021944288, z: 0, w: 0.9997592}
+  - JointId: 1
+    ParentId: 0
+    PoseFromRoot:
+      position: {x: 0.092675686, y: 0.9918984, z: 0.14041859}
+      rotation: {x: 0.5071973, y: -0.61598974, z: -0.35391122, w: 0.48790815}
+    LocalPose:
+      position: {x: 0, y: 0.99189854, z: 0}
+      rotation: {x: 0.5148415, y: -0.62654823, z: -0.34269592, w: 0.4742732}
+  - JointId: 2
+    ParentId: 1
+    PoseFromRoot:
+      position: {x: 0.102314115, y: 1.0043278, z: 0.1038905}
+      rotation: {x: 0.49354693, y: -0.6307092, z: -0.35478806, w: 0.4824342}
+    LocalPose:
+      position: {x: -0.020992577, y: -0.033778697, z: 0.000000044703484}
+      rotation: {x: 0.00078547647, y: -0.015829379, z: 0.0135090435, w: 0.9997831}
+  - JointId: 3
+    ParentId: 2
+    PoseFromRoot:
+      position: {x: 0.103224754, y: 1.1185876, z: 0.08921718}
+      rotation: {x: 0.5185376, y: -0.6121578, z: -0.37636665, w: 0.46338934}
+    LocalPose:
+      position: {x: -0.11408234, y: 0.016020656, z: 0}
+      rotation: {x: 0.001264278, y: -0.004845631, z: -0.042084932, w: 0.99910146}
+  - JointId: 4
+    ParentId: 3
+    PoseFromRoot:
+      position: {x: 0.11338508, y: 1.2272389, z: 0.04786124}
+      rotation: {x: 0.52261376, y: -0.5920989, z: -0.39225394, w: 0.4716254}
+    LocalPose:
+      position: {x: -0.11452985, y: -0.022395805, z: -0.000000044703484}
+      rotation: {x: -0.019656884, y: 0.007632839, z: -0.017158803, w: 0.99963033}
+  - JointId: 5
+    ParentId: 4
+    PoseFromRoot:
+      position: {x: 0.11051738, y: 1.4185876, z: 0.03708423}
+      rotation: {x: 0.52299637, y: -0.5797879, z: -0.39231697, w: 0.48621824}
+    LocalPose:
+      position: {x: -0.19079423, y: 0.018336535, z: -0.00000008940697}
+      rotation: {x: -0.012312335, y: 0.014563722, z: -0.00096604903, w: 0.9998176}
+  - JointId: 6
+    ParentId: 5
+    PoseFromRoot:
+      position: {x: 0.09475851, y: 1.5490332, z: 0.07516036}
+      rotation: {x: 0.56302977, y: -0.39521524, z: -0.58832556, w: 0.42505956}
+    LocalPose:
+      position: {x: -0.12334514, y: 0.05916223, z: -0.00000017881393}
+      rotation: {x: -0.13460366, y: -0.03252247, z: -0.23903826, w: 0.9610854}
+  - JointId: 7
+    ParentId: 6
+    PoseFromRoot:
+      position: {x: 0.09509921, y: 1.6184, z: 0.09912252}
+      rotation: {x: 0.5224434, y: -0.44749352, z: -0.544754, w: 0.4796307}
+    LocalPose:
+      position: {x: -0.07338977, y: -0.00000032782555, z: 0.00000008940697}
+      rotation: {x: -0.000000017707778, y: 0.00000004921774, z: 0.09610067, w: 0.9953718}
+  - JointId: 8
+    ParentId: 5
+    PoseFromRoot:
+      position: {x: 0.05685246, y: 1.4870167, z: 0.1251179}
+      rotation: {x: 0.6508609, y: -0.13603151, z: 0.1723953, w: 0.72674304}
+    LocalPose:
+      position: {x: -0.055162787, y: 0.106823295, z: 0.029295832}
+      rotation: {x: 0.08969666, y: 0.70072174, z: 0.06271807, w: 0.70498943}
+  - JointId: 9
+    ParentId: 8
+    PoseFromRoot:
+      position: {x: -0.08712542, y: 1.5107919, z: 0.028039768}
+      rotation: {x: 0.6188473, y: 0.002113019, z: 0.12988298, w: 0.77469605}
+    LocalPose:
+      position: {x: -0.16932349, y: -0.023493648, z: -0.038686752}
+      rotation: {x: -0.036443945, y: 0.08476808, z: -0.124720424, w: 0.98789227}
+  - JointId: 10
+    ParentId: 9
+    PoseFromRoot:
+      position: {x: -0.09601843, y: 1.4781723, z: 0.03411457}
+      rotation: {x: 0.3962666, y: 0.7199305, z: -0.014175036, w: 0.5696243}
+    LocalPose:
+      position: {x: -0.014285892, y: 0.0010602176, z: 0.031221986}
+      rotation: {x: 0.04801238, y: 0.49628323, z: -0.5296556, w: 0.68619436}
+  - JointId: 11
+    ParentId: 10
+    PoseFromRoot:
+      position: {x: -0.086586475, y: 1.3323287, z: 0.25211775}
+      rotation: {x: -0.2964791, y: 0.76643795, z: -0.44532806, w: 0.35546565}
+    LocalPose:
+      position: {x: -0.26245856, y: -0.0004810691, z: 0.0000033974648}
+      rotation: {x: 0.000000105568645, y: -0.00000013207614, z: -0.7657891, w: 0.64309174}
+  - JointId: 12
+    ParentId: 11
+    PoseFromRoot:
+      position: {x: 0.045042396, y: 1.5116463, z: 0.32098773}
+      rotation: {x: -0.29583308, y: 0.8355425, z: -0.35687634, w: 0.2949419}
+    LocalPose:
+      position: {x: -0.23282993, y: -0.003006339, z: -0.0022810698}
+      rotation: {x: -0.11628133, y: 0.0450156, z: 0.025471816, w: 0.99186856}
+  - JointId: 13
+    ParentId: 5
+    PoseFromRoot:
+      position: {x: 0.1139307, y: 1.4901563, z: 0.13797057}
+      rotation: {x: 0.7367592, y: -0.01709297, z: -0.015466973, w: -0.67576224}
+    LocalPose:
+      position: {x: -0.055158377, y: 0.10682273, z: -0.029295743}
+      rotation: {x: 0.7093853, y: -0.11915573, z: -0.6908578, w: 0.0727327}
+  - JointId: 14
+    ParentId: 13
+    PoseFromRoot:
+      position: {x: 0.28200346, y: 1.5259595, z: 0.10348188}
+      rotation: {x: 0.76036406, y: 0.043091446, z: 0.10127829, w: -0.64010334}
+    LocalPose:
+      position: {x: 0.16932358, y: 0.023494318, z: 0.038695455}
+      rotation: {x: -0.041158646, y: 0.046317402, z: -0.1230854, w: 0.99045986}
+  - JointId: 15
+    ParentId: 14
+    PoseFromRoot:
+      position: {x: 0.2926495, y: 1.4945583, z: 0.11248975}
+      rotation: {x: 0.6115908, y: 0.0018501878, z: 0.6970399, w: -0.37428418}
+    LocalPose:
+      position: {x: 0.014286056, y: -0.0010594726, z: -0.031229734}
+      rotation: {x: -0.13673815, y: 0.48300734, z: -0.3833232, w: 0.775287}
+  - JointId: 16
+    ParentId: 15
+    PoseFromRoot:
+      position: {x: 0.30031842, y: 1.3578638, z: 0.33640566}
+      rotation: {x: 0.43647072, y: 0.42841575, z: 0.7602986, w: 0.2188589}
+    LocalPose:
+      position: {x: 0.26245445, y: 0.0004786849, z: 0.000000059604645}
+      rotation: {x: 0.0000000016302399, y: -0.000000034244618, z: -0.6983287, w: 0.71577716}
+  - JointId: 17
+    ParentId: 16
+    PoseFromRoot:
+      position: {x: 0.18057144, y: 1.5218588, z: 0.45037925}
+      rotation: {x: 0.3802173, y: 0.32114634, z: 0.834723, w: 0.23566389}
+    LocalPose:
+      position: {x: 0.23282921, y: 0.0030055344, z: 0.0022822618}
+      rotation: {x: -0.1330878, y: 0.044577062, z: 0.026231738, w: 0.9897537}
+  - JointId: 18
+    ParentId: 12
+    PoseFromRoot:
+      position: {x: 0.065547705, y: 1.5664268, z: 0.31912822}
+      rotation: {x: -0.06307161, y: 0.07153005, z: -0.79282075, w: 0.6019473}
+    LocalPose:
+      position: {x: -0.05143833, y: 0.026851356, z: -0.0076113343}
+      rotation: {x: 0.79638153, y: -0.2698215, z: -0.05055336, w: 0.53890353}
+  - JointId: 19
+    ParentId: 12
+    PoseFromRoot:
+      position: {x: 0.05425942, y: 1.5290593, z: 0.3205589}
+      rotation: {x: -0.06307161, y: 0.07153005, z: -0.79282075, w: 0.6019473}
+    LocalPose:
+      position: {x: -0.018153429, y: 0.0076439977, z: -0.0006119609}
+      rotation: {x: 0.79638153, y: -0.2698215, z: -0.05055336, w: 0.53890353}
+  - JointId: 20
+    ParentId: 19
+    PoseFromRoot:
+      position: {x: 0.08007145, y: 1.560603, z: 0.2900086}
+      rotation: {x: 0.057890005, y: -0.71207666, z: -0.56943786, w: 0.40661564}
+    LocalPose:
+      position: {x: -0.03771782, y: 0.021826982, z: -0.026372954}
+      rotation: {x: 0.6657737, y: -0.3759061, z: -0.06116921, w: 0.64163727}
+  - JointId: 21
+    ParentId: 20
+    PoseFromRoot:
+      position: {x: 0.10205591, y: 1.5787027, z: 0.27298313}
+      rotation: {x: 0.2925357, y: -0.5840269, z: -0.727495, w: 0.20996818}
+    LocalPose:
+      position: {x: -0.03317803, y: -0.000000059604645, z: 0.00000023841858}
+      rotation: {x: -0.07867068, y: 0.036505185, z: -0.35074556, w: 0.93244636}
+  - JointId: 22
+    ParentId: 21
+    PoseFromRoot:
+      position: {x: 0.12759769, y: 1.6010209, z: 0.27920362}
+      rotation: {x: 0.4825263, y: -0.48765412, z: -0.71932465, w: -0.10924328}
+    LocalPose:
+      position: {x: -0.034484506, y: 0.00000010430813, z: 0}
+      rotation: {x: 0.067933746, y: -0.025585514, z: -0.36966133, w: 0.92632675}
+  - JointId: 23
+    ParentId: 22
+    PoseFromRoot:
+      position: {x: 0.1403687, y: 1.6121801, z: 0.28231388}
+      rotation: {x: 0.4825263, y: -0.48765412, z: -0.71932465, w: -0.10924328}
+    LocalPose:
+      position: {x: -0.012507498, y: -0.011748552, z: 0.001683116}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 24
+    ParentId: 19
+    PoseFromRoot:
+      position: {x: 0.07292068, y: 1.5634924, z: 0.3000097}
+      rotation: {x: -0.06307161, y: 0.07153005, z: -0.79282075, w: 0.6019473}
+    LocalPose:
+      position: {x: -0.038450956, y: 0.012406617, z: -0.017993018}
+      rotation: {x: 0, y: 0, z: 0, w: 0.9999999}
+  - JointId: 25
+    ParentId: 24
+    PoseFromRoot:
+      position: {x: 0.08303571, y: 1.6223652, z: 0.29418868}
+      rotation: {x: -0.031056348, y: 0.053639505, z: -0.9891411, w: 0.13325907}
+    LocalPose:
+      position: {x: -0.05950892, y: -0.0049408674, z: -0.0060396045}
+      rotation: {x: 0.01793738, y: 0.06052073, z: -0.4885986, w: 0.87022215}
+  - JointId: 26
+    ParentId: 25
+    PoseFromRoot:
+      position: {x: 0.120289564, y: 1.6326973, z: 0.29236412}
+      rotation: {x: -0.079052225, y: 0.028270248, z: -0.7297964, w: -0.67849004}
+    LocalPose:
+      position: {x: -0.038703084, y: 0, z: 0}
+      rotation: {x: -0.020423196, y: -0.015367856, z: -0.77173674, w: 0.63542813}
+  - JointId: 27
+    ParentId: 26
+    PoseFromRoot:
+      position: {x: 0.1219461, y: 1.6082474, z: 0.28855103}
+      rotation: {x: -0.06100884, y: -0.01472213, z: -0.26248068, w: -0.96289426}
+    LocalPose:
+      position: {x: -0.024800897, y: 0.0000002682209, z: -0.000000067055225}
+      rotation: {x: -0.016560491, y: 0.013435727, z: -0.5275148, w: 0.84927833}
+  - JointId: 28
+    ParentId: 27
+    PoseFromRoot:
+      position: {x: 0.1227746, y: 1.5960224, z: 0.28664452}
+      rotation: {x: -0.06100884, y: -0.01472213, z: -0.26248068, w: -0.96289426}
+    LocalPose:
+      position: {x: -0.005494535, y: -0.011105537, z: -0.00049963593}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 29
+    ParentId: 19
+    PoseFromRoot:
+      position: {x: 0.07206583, y: 1.5619164, z: 0.31188256}
+      rotation: {x: -0.06307161, y: 0.07153005, z: -0.79282075, w: 0.6019473}
+    LocalPose:
+      position: {x: -0.03653896, y: 0.009768039, z: -0.0064361393}
+      rotation: {x: 0, y: 0, z: 0, w: 0.9999999}
+  - JointId: 30
+    ParentId: 29
+    PoseFromRoot:
+      position: {x: 0.08248043, y: 1.6224779, z: 0.3169822}
+      rotation: {x: -0.06414435, y: 0.1318823, z: -0.9887743, w: -0.028602652}
+    LocalPose:
+      position: {x: -0.061064363, y: -0.007173151, z: 0.0046748817}
+      rotation: {x: -0.07424748, y: 0.092940755, z: -0.61413705, w: 0.7801827}
+  - JointId: 31
+    ParentId: 30
+    PoseFromRoot:
+      position: {x: 0.12585342, y: 1.6207412, z: 0.31109506}
+      rotation: {x: -0.14425014, y: 0.057431493, z: -0.6617935, w: -0.7334325}
+    LocalPose:
+      position: {x: -0.04380516, y: 0, z: -0.000000037252903}
+      rotation: {x: -0.012427555, y: -0.0050964537, z: -0.72161025, w: 0.69216955}
+  - JointId: 32
+    ParentId: 31
+    PoseFromRoot:
+      position: {x: 0.12255108, y: 1.5939159, z: 0.30335912}
+      rotation: {x: -0.10204842, y: 0.04768434, z: -0.1641159, w: -0.97998905}
+    LocalPose:
+      position: {x: -0.028113127, y: 0.00000011175871, z: -0.000000014901161}
+      rotation: {x: -0.0886497, y: -0.022552246, z: -0.52716476, w: 0.8448257}
+  - JointId: 33
+    ParentId: 32
+    PoseFromRoot:
+      position: {x: 0.120900035, y: 1.5805032, z: 0.29949114}
+      rotation: {x: -0.10204842, y: 0.04768434, z: -0.1641159, w: -0.97998905}
+    LocalPose:
+      position: {x: -0.00622952, y: -0.0125768185, z: -0.00077818334}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 34
+    ParentId: 19
+    PoseFromRoot:
+      position: {x: 0.07239866, y: 1.56105, z: 0.33392426}
+      rotation: {x: -0.06307161, y: 0.07153005, z: -0.79282075, w: 0.6019473}
+    LocalPose:
+      position: {x: -0.035486937, y: 0.006138712, z: 0.015299082}
+      rotation: {x: 0, y: 0, z: 0, w: 0.9999999}
+  - JointId: 35
+    ParentId: 34
+    PoseFromRoot:
+      position: {x: 0.08807433, y: 1.6138295, z: 0.33553818}
+      rotation: {x: -0.111353874, y: 0.13810775, z: -0.9811989, w: -0.07599501}
+    LocalPose:
+      position: {x: -0.055021405, y: 0.0005238652, z: 0.0025234818}
+      rotation: {x: -0.11113177, y: 0.062171645, z: -0.6501349, w: 0.74907196}
+  - JointId: 36
+    ParentId: 35
+    PoseFromRoot:
+      position: {x: 0.12642181, y: 1.6091194, z: 0.32600716}
+      rotation: {x: -0.19205794, y: 0.069136314, z: -0.66353106, w: -0.71976405}
+    LocalPose:
+      position: {x: -0.03979391, y: -0.00000047683716, z: -0.000000059604645}
+      rotation: {x: -0.041750766, y: -0.020409307, z: -0.6746327, w: 0.7366891}
+  - JointId: 37
+    ParentId: 36
+    PoseFromRoot:
+      position: {x: 0.123441696, y: 1.5839381, z: 0.31639695}
+      rotation: {x: -0.19621393, y: -0.0056167077, z: -0.16727361, w: -0.96617186}
+    LocalPose:
+      position: {x: -0.027117133, y: 0.00000012293458, z: -0.000000029802322}
+      rotation: {x: -0.0290417, y: -0.027227549, z: -0.5353317, w: 0.84370315}
+  - JointId: 38
+    ParentId: 37
+    PoseFromRoot:
+      position: {x: 0.12195158, y: 1.5713475, z: 0.3115919}
+      rotation: {x: -0.19621393, y: -0.0056167077, z: -0.16727361, w: -0.96617186}
+    LocalPose:
+      position: {x: -0.0057673454, y: -0.012269139, z: 0.00020137429}
+      rotation: {x: 0, y: 0, z: 0, w: 1}
+  - JointId: 39
+    ParentId: 19
+    PoseFromRoot:
+      position: {x: 0.07701194, y: 1.5591327, z: 0.3412979}
+      rotation: {x: -0.07572381, y: 0.31671056, z: -0.77254856, w: 0.54509526}
+    LocalPose:
+      position: {x: -0.034770608, y: 0.009612381, z: 0.02346912}
+      rotation: {x: -0.20703597, y: 0.14034285, z: -0.018311769, w: 0.9680415}
+  - JointId: 40
+    ParentId: 39
+    PoseFromRoot:
+      position: {x: 0.095378995, y: 1.6006024, z: 0.35192955}
+      rotation: {x: -0.21031648, y: 0.1363213, z: -0.96448696, w: -0.0833573}
+    LocalPose:
+      position: {x: -0.046584487, y: 0.0000012218952, z: -0.000002115965}
+      rotation: {x: 0.079193726, y: 0.011263171, z: -0.6464215, w: 0.7587757}
+  - JointId: 41
+    ParentId: 40
+    PoseFromRoot:
+      position: {x: 0.123518825, y: 1.5973587, z: 0.33849895}
+      rotation: {x: -0.23360962, y: 0.048897386, z: -0.6633041, w: -0.70926964}
+    LocalPose:
+      position: {x: -0.031348884, y: 0.00000047683716, z: 0.000000074505806}
+      rotation: {x: -0.086436436, y: 0.006802963, z: -0.6503521, w: 0.75466865}
+  - JointId: 42
+    ParentId: 41
+    PoseFromRoot:
+      position: {x: 0.12112963, y: 1.5783297, z: 0.33063766}
+      rotation: {x: -0.24878821, y: -0.06446086, z: -0.13837525, w: -0.9564527}
+    LocalPose:
+      position: {x: -0.020727158, y: -0.00000011269003, z: -0.00000008940697}
+      rotation: {x: 0.0025447076, y: -0.040208276, z: -0.5634974, w: 0.8251351}
+  - JointId: 43
+    ParentId: 42
+    PoseFromRoot:
+      position: {x: 0.119935036, y: 1.5688151, z: 0.32670698}
+      rotation: {x: -0.24878821, y: -0.06446086, z: -0.13837525, w: -0.9564527}
+    LocalPose:
+      position: {x: -0.0037485957, y: -0.009635329, z: 0.0007173419}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000004}
+  - JointId: 44
+    ParentId: 17
+    PoseFromRoot:
+      position: {x: 0.14926016, y: 1.5857964, z: 0.4568866}
+      rotation: {x: 0.5620729, y: 0.8263533, z: -0.031961124, w: 0.013891449}
+    LocalPose:
+      position: {x: 0.06269503, y: -0.034320116, z: 0.0014904737}
+      rotation: {x: 0.82721883, y: -0.2910469, z: -0.15281379, w: 0.4556852}
+  - JointId: 45
+    ParentId: 17
+    PoseFromRoot:
+      position: {x: 0.1645925, y: 1.5499921, z: 0.45984977}
+      rotation: {x: 0.5620729, y: 0.8263533, z: -0.031961124, w: 0.013891449}
+    LocalPose:
+      position: {x: 0.032100916, y: -0.010046303, z: 0.0022590756}
+      rotation: {x: 0.82721883, y: -0.2910469, z: -0.15281379, w: 0.4556852}
+  - JointId: 46
+    ParentId: 45
+    PoseFromRoot:
+      position: {x: 0.12907064, y: 1.5753081, z: 0.43326616}
+      rotation: {x: 0.26854873, y: 0.53925616, z: -0.7954345, w: -0.066095516}
+    LocalPose:
+      position: {x: 0.038123608, y: -0.022771895, z: 0.025247157}
+      rotation: {x: 0.6809557, y: -0.37639973, z: -0.09434735, w: 0.6210649}
+  - JointId: 47
+    ParentId: 46
+    PoseFromRoot:
+      position: {x: 0.100967884, y: 1.5884061, z: 0.4214566}
+      rotation: {x: 0.10810436, y: 0.6561437, z: -0.6716327, w: -0.32664767}
+    LocalPose:
+      position: {x: 0.03317815, y: 0.00000011920929, z: 0}
+      rotation: {x: -0.07916167, y: 0.03840244, z: -0.33334553, w: 0.9386906}
+  - JointId: 48
+    ParentId: 47
+    PoseFromRoot:
+      position: {x: 0.07464838, y: 1.6084291, z: 0.43123102}
+      rotation: {x: -0.2068692, y: 0.603809, z: -0.5216986, w: -0.56608367}
+    LocalPose:
+      position: {x: 0.034484446, y: -0.000000059604645, z: 0}
+      rotation: {x: 0.06554084, y: -0.02113857, z: -0.410799, w: 0.90912175}
+  - JointId: 49
+    ParentId: 48
+    PoseFromRoot:
+      position: {x: 0.06148863, y: 1.6184406, z: 0.4361182}
+      rotation: {x: -0.2068692, y: 0.603809, z: -0.5216986, w: -0.56608367}
+    LocalPose:
+      position: {x: 0.011407375, y: 0.0128310025, z: -0.0015912056}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000004}
+  - JointId: 50
+    ParentId: 45
+    PoseFromRoot:
+      position: {x: 0.13817549, y: 1.579957, z: 0.44066495}
+      rotation: {x: 0.5620729, y: 0.8263533, z: -0.031961124, w: 0.013891449}
+    LocalPose:
+      position: {x: 0.03865397, y: -0.012879252, z: 0.017430127}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 51
+    ParentId: 50
+    PoseFromRoot:
+      position: {x: 0.12131238, y: 1.6365263, z: 0.43038487}
+      rotation: {x: -0.016640088, y: 0.99777144, z: -0.02245637, w: -0.060591385}
+    LocalPose:
+      position: {x: 0.059306383, y: 0.005412996, z: 0.0066022873}
+      rotation: {x: 0.020492617, y: 0.05077643, z: -0.57681936, w: 0.8150348}
+  - JointId: 52
+    ParentId: 51
+    PoseFromRoot:
+      position: {x: 0.08291495, y: 1.6353465, z: 0.43509346}
+      rotation: {x: -0.8020455, y: 0.59350055, z: 0.05454283, w: -0.03880113}
+    LocalPose:
+      position: {x: 0.03870307, y: 0.00000011920929, z: 0.000000059604645}
+      rotation: {x: -0.01979775, y: -0.01616499, z: -0.79455835, w: 0.6066502}
+  - JointId: 53
+    ParentId: 52
+    PoseFromRoot:
+      position: {x: 0.09009647, y: 1.6116306, z: 0.43406588}
+      rotation: {x: -0.99753696, y: -0.0049702823, z: 0.06762028, w: -0.017978184}
+    LocalPose:
+      position: {x: 0.024800777, y: -0.000000059604645, z: -0.000000029802322}
+      rotation: {x: -0.016117526, y: 0.011036861, z: -0.5976683, w: 0.801506}
+  - JointId: 54
+    ParentId: 53
+    PoseFromRoot:
+      position: {x: 0.09368718, y: 1.5997726, z: 0.4335521}
+      rotation: {x: -0.99753696, y: -0.0049702823, z: 0.06762028, w: -0.017978184}
+    LocalPose:
+      position: {x: 0.0035383403, y: 0.011875987, z: 0.0004582405}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000004}
+  - JointId: 55
+    ParentId: 45
+    PoseFromRoot:
+      position: {x: 0.14164424, y: 1.580054, z: 0.45231104}
+      rotation: {x: 0.5620729, y: 0.8263533, z: -0.031961124, w: 0.013891449}
+    LocalPose:
+      position: {x: 0.036782503, y: -0.010051668, z: 0.0057606697}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 56
+    ParentId: 55
+    PoseFromRoot:
+      position: {x: 0.12626171, y: 1.6395028, z: 0.45244175}
+      rotation: {x: -0.08398561, y: 0.9951175, z: 0.042740755, w: -0.029346883}
+    LocalPose:
+      position: {x: 0.060821056, y: 0.0074564815, z: -0.0039994717}
+      rotation: {x: -0.05179563, y: 0.059413664, z: -0.6290746, w: 0.77333885}
+  - JointId: 57
+    ParentId: 56
+    PoseFromRoot:
+      position: {x: 0.08314979, y: 1.6320708, z: 0.45468575}
+      rotation: {x: -0.79276544, y: 0.6060273, z: 0.06316347, w: 0.01627077}
+    LocalPose:
+      position: {x: 0.04380536, y: 0, z: 0.000000059604645}
+      rotation: {x: -0.012321301, y: -0.005397769, z: -0.7405462, w: 0.6718714}
+  - JointId: 58
+    ParentId: 57
+    PoseFromRoot:
+      position: {x: 0.090388656, y: 1.6051152, z: 0.45131582}
+      rotation: {x: -0.99264324, y: 0.029010419, z: 0.11725271, w: -0.008372988}
+    LocalPose:
+      position: {x: 0.028113365, y: -0.00000014901161, z: 0.000000029802322}
+      rotation: {x: -0.09201483, y: -0.024708824, z: -0.5761338, w: 0.8117842}
+  - JointId: 59
+    ParentId: 58
+    PoseFromRoot:
+      position: {x: 0.09400821, y: 1.5916374, z: 0.44963086}
+      rotation: {x: -0.99264324, y: 0.029010419, z: 0.11725271, w: -0.008372988}
+    LocalPose:
+      position: {x: 0.004708044, y: 0.013212323, z: 0.000926435}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000005}
+  - JointId: 60
+    ParentId: 45
+    PoseFromRoot:
+      position: {x: 0.14603198, y: 1.5817256, z: 0.4732504}
+      rotation: {x: 0.5620729, y: 0.8263533, z: -0.031961124, w: 0.013891449}
+    LocalPose:
+      position: {x: 0.035487175, y: -0.006138921, z: -0.015299141}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000002}
+  - JointId: 61
+    ParentId: 60
+    PoseFromRoot:
+      position: {x: 0.12534273, y: 1.6327692, z: 0.47254717}
+      rotation: {x: -0.12034284, y: 0.9911511, z: 0.054306723, w: 0.013718493}
+    LocalPose:
+      position: {x: 0.055021286, y: -0.00052398443, z: -0.0025234818}
+      rotation: {x: -0.08593737, y: 0.029110245, z: -0.655352, w: 0.7498544}
+  - JointId: 62
+    ParentId: 61
+    PoseFromRoot:
+      position: {x: 0.08671641, y: 1.6233356, z: 0.47094476}
+      rotation: {x: -0.7887801, y: 0.60698605, z: 0.07207271, w: 0.06480589}
+    LocalPose:
+      position: {x: 0.03979394, y: 0.00000011920929, z: 0.00000011920929}
+      rotation: {x: -0.041493468, y: -0.021742865, z: -0.7112845, w: 0.701342}
+  - JointId: 63
+    ParentId: 62
+    PoseFromRoot:
+      position: {x: 0.09357035, y: 1.5976229, z: 0.46572822}
+      rotation: {x: -0.99370086, y: 0.037043385, z: 0.06119883, w: 0.086264275}
+    LocalPose:
+      position: {x: 0.027117014, y: -0.00000017881393, z: 0}
+      rotation: {x: -0.030831143, y: -0.02661429, z: -0.5761947, w: 0.8162975}
+  - JointId: 64
+    ParentId: 63
+    PoseFromRoot:
+      position: {x: 0.09699726, y: 1.5847665, z: 0.46311998}
+      rotation: {x: -0.99370086, y: 0.037043385, z: 0.06119883, w: 0.086264275}
+    LocalPose:
+      position: {x: 0.0045364797, y: 0.012776613, z: -0.00010742247}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000005}
+  - JointId: 65
+    ParentId: 45
+    PoseFromRoot:
+      position: {x: 0.14317155, y: 1.5803483, z: 0.4815719}
+      rotation: {x: 0.5305874, y: 0.8188036, z: 0.2187737, w: 0.013258776}
+    LocalPose:
+      position: {x: 0.034770846, y: -0.009612501, z: -0.02346909}
+      rotation: {x: -0.20703602, y: 0.14034286, z: -0.018311813, w: 0.9680418}
+  - JointId: 66
+    ParentId: 65
+    PoseFromRoot:
+      position: {x: 0.12283218, y: 1.6210958, z: 0.49137288}
+      rotation: {x: -0.13645107, y: 0.98087674, z: 0.09358619, w: 0.102487646}
+    LocalPose:
+      position: {x: 0.046584368, y: -0.0000012516975, z: 0.0000022351742}
+      rotation: {x: 0.08177349, y: 0.008595525, z: -0.6533482, w: 0.7525793}
+  - JointId: 67
+    ParentId: 66
+    PoseFromRoot:
+      position: {x: 0.093309164, y: 1.6133056, z: 0.48426926}
+      rotation: {x: -0.77589935, y: 0.61324316, z: 0.084109925, w: 0.12181528}
+    LocalPose:
+      position: {x: 0.031348944, y: 0, z: 0.00000009685755}
+      rotation: {x: -0.08800865, y: 0.0045006503, z: -0.6801639, w: 0.72774434}
+  - JointId: 68
+    ParentId: 67
+    PoseFromRoot:
+      position: {x: 0.09815359, y: 1.594006, z: 0.4784673}
+      rotation: {x: -0.98399705, y: 0.030008983, z: 0.024435166, w: 0.17393267}
+    LocalPose:
+      position: {x: 0.02072692, y: -0.00000017881393, z: -0.000000029802322}
+      rotation: {x: 0.0026277266, y: -0.03920278, z: -0.5917984, w: 0.8051284}
+  - JointId: 69
+    ParentId: 68
+    PoseFromRoot:
+      position: {x: 0.10057604, y: 1.5843561, z: 0.47556627}
+      rotation: {x: -0.98399705, y: 0.030008983, z: 0.024435166, w: 0.17393267}
+    LocalPose:
+      position: {x: 0.003072857, y: 0.009873748, z: -0.0006864667}
+      rotation: {x: 0, y: 0, z: 0, w: 1.0000004}
+  - JointId: 70
+    ParentId: 1
+    PoseFromRoot:
+      position: {x: 0.014347792, y: 0.9600394, z: 0.119052134}
+      rotation: {x: -0.6397045, y: -0.57441455, z: 0.33524737, w: 0.38527298}
+    LocalPose:
+      position: {x: 0.026473105, y: -0.0054846704, z: 0.08292089}
+      rotation: {x: -0.09772578, y: -0.099299386, z: 0.9853153, w: 0.09870707}
+  - JointId: 71
+    ParentId: 70
+    PoseFromRoot:
+      position: {x: -0.03927517, y: 0.5263193, z: 0.11902673}
+      rotation: {x: -0.5760938, y: -0.638327, z: 0.29492837, w: 0.41673946}
+    LocalPose:
+      position: {x: -0.43696964, y: -0.0067860335, z: -0.000000018626451}
+      rotation: {x: 0.00005044986, y: -0.0020820207, z: -0.10350689, w: 0.9946265}
+  - JointId: 72
+    ParentId: 71
+    PoseFromRoot:
+      position: {x: -0.044127107, y: 0.09783745, z: 0.035093628}
+      rotation: {x: -0.5785848, y: -0.6757193, z: 0.28449672, w: 0.3573578}
+    LocalPose:
+      position: {x: -0.43665206, y: 0.00000011175871, z: 0.000000059604645}
+      rotation: {x: -0.052934363, y: -0.0467435, z: -0.006785353, w: 0.9974803}
+  - JointId: 73
+    ParentId: 72
+    PoseFromRoot:
+      position: {x: -0.044127226, y: 0.09783685, z: 0.035093524}
+      rotation: {x: 0.027085083, y: -0.9129034, z: 0.083557524, w: 0.39861214}
+    LocalPose:
+      position: {x: -0.00000059604645, y: -0.00000008940697, z: 0.00000014156103}
+      rotation: {x: 0.037053388, y: -0.11293396, z: -0.63003784, w: 0.76741445}
+  - JointId: 74
+    ParentId: 73
+    PoseFromRoot:
+      position: {x: -0.05566001, y: 0.0629046, z: 0.03416264}
+      rotation: {x: -0.30071858, y: -0.8811247, z: 0.21131986, w: 0.2975424}
+    LocalPose:
+      position: {x: 0.0065697245, y: -0.032932736, z: 0.015046844}
+      rotation: {x: -0.008639004, y: -0.04874861, z: 0.3577651, w: 0.9324981}
+  - JointId: 75
+    ParentId: 74
+    PoseFromRoot:
+      position: {x: -0.09320223, y: 0.07504916, z: 0.08382637}
+      rotation: {x: -0.111723505, y: -0.91520005, z: 0.091762185, w: 0.37617335}
+    LocalPose:
+      position: {x: 0.05179683, y: -0.033692874, z: -0.014327362}
+      rotation: {x: -0.03266619, y: 0.055159606, z: -0.22896507, w: 0.9713214}
+  - JointId: 76
+    ParentId: 75
+    PoseFromRoot:
+      position: {x: -0.14126182, y: 0.04606235, z: 0.14190704}
+      rotation: {x: 0.011252404, y: -0.937181, z: 0.019774308, w: 0.34810048}
+    LocalPose:
+      position: {x: 0.06412983, y: -0.04892253, z: -0.0041560577}
+      rotation: {x: -0.024776468, y: -0.03720273, z: -0.13950723, w: 0.9892116}
+  - JointId: 77
+    ParentId: 1
+    PoseFromRoot:
+      position: {x: 0.17357206, y: 0.9698107, z: 0.16439071}
+      rotation: {x: 0.54519117, y: -0.52079445, z: -0.4713183, w: 0.457601}
+    LocalPose:
+      position: {x: 0.026473165, y: -0.0054847, z: -0.082920715}
+      rotation: {x: -0.07210303, y: -0.018324438, z: -0.13969652, w: 0.98739564}
+  - JointId: 78
+    ParentId: 77
+    PoseFromRoot:
+      position: {x: 0.17832208, y: 0.53368956, z: 0.15563786}
+      rotation: {x: 0.56719023, y: -0.49650154, z: -0.49271828, w: 0.43475267}
+    LocalPose:
+      position: {x: 0.4361688, y: 0.0075864047, z: -0.00000020861626}
+      rotation: {x: -0.000071179515, y: -0.0020813418, z: -0.04526276, w: 0.9989728}
+  - JointId: 79
+    ParentId: 78
+    PoseFromRoot:
+      position: {x: 0.18767953, y: 0.10068667, z: 0.10008732}
+      rotation: {x: 0.5479499, y: -0.5170631, z: -0.5176341, w: 0.4055262}
+    LocalPose:
+      position: {x: 0.4366518, y: -0.0000001527369, z: -0.00000020861626}
+      rotation: {x: 0.005972504, y: -0.047062244, z: -0.0040174825, w: 0.99886584}
+  - JointId: 80
+    ParentId: 79
+    PoseFromRoot:
+      position: {x: 0.18767953, y: 0.10068619, z: 0.10008726}
+      rotation: {x: 0.7028664, y: -0.11640073, z: -0.69544005, w: -0.09376778}
+    LocalPose:
+      position: {x: 0.00000047683716, y: 0.0000000037252903, z: -0.000000029802322}
+      rotation: {x: 0.03707738, y: -0.11292612, z: -0.63020104, w: 0.7672803}
+  - JointId: 81
+    ParentId: 80
+    PoseFromRoot:
+      position: {x: 0.19234002, y: 0.06502366, z: 0.10787187}
+      rotation: {x: 0.57771176, y: -0.33659068, z: -0.72342426, w: 0.1720834}
+    LocalPose:
+      position: {x: -0.0065696537, y: 0.032932796, z: -0.015046731}
+      rotation: {x: -0.025250854, y: -0.055114694, z: 0.35683978, w: 0.9321959}
+  - JointId: 82
+    ParentId: 81
+    PoseFromRoot:
+      position: {x: 0.18814492, y: 0.07812977, z: 0.1697914}
+      rotation: {x: 0.67096615, y: -0.13913842, z: -0.7258617, w: 0.059743382}
+    LocalPose:
+      position: {x: -0.051796943, y: 0.033692747, z: 0.014327243}
+      rotation: {x: -0.06271451, y: 0.062219985, z: -0.22714798, w: 0.9698446}
+  - JointId: 83
+    ParentId: 82
+    PoseFromRoot:
+      position: {x: 0.1850661, y: 0.049492955, z: 0.2452484}
+      rotation: {x: 0.6535607, y: -0.04721935, z: -0.75534767, w: -0.008843512}
+    LocalPose:
+      position: {x: -0.06412965, y: 0.048922516, z: 0.004156187}
+      rotation: {x: -0.025843535, y: -0.036469534, z: -0.11079901, w: 0.9928368}
