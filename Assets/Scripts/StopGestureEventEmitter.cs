@@ -5,7 +5,7 @@ public class StopGestureEventEmitter : MonoBehaviour
 {
     public static event Action OnStopGesture;
 
-    void StopGesture()
+    public void StopGesture()
     {
         OnStopGesture?.Invoke();
     }

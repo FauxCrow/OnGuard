@@ -600,7 +600,8 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0b1abb669c604be44a96531b2a7b7ea5, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -8912300242611790799, guid: e3da2ef0dde337c4b8fbc3e22509b129, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -1570,7 +1571,8 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 0b1abb669c604be44a96531b2a7b7ea5, type: 2}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -8912300242611790799, guid: e3da2ef0dde337c4b8fbc3e22509b129, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -14,11 +14,20 @@ public class EnvironmentLoader : MonoBehaviour
 
     private IEnumerator LoadFightAndEnvironmentRoutine(string fightSceneName, Level level)
     {
+        if (VRFader.Instance != null)
+        {
+            yield return VRFader.Instance.StartCoroutine(VRFader.Instance.Fade(1f, 1f));
+        }
+
+        yield return new WaitForSeconds(7f);
+
         AsyncOperation fightLoad = SceneManager.LoadSceneAsync(fightSceneName, LoadSceneMode.Single);
         while (fightLoad != null && !fightLoad.isDone)
         {
             yield return null;
         }
+
+        VRFader.Instance?.RefreshMainCamera();
 
         string envSceneName = GetSceneNameForLevel(level);
         if (!string.IsNullOrEmpty(envSceneName))
@@ -36,6 +45,12 @@ public class EnvironmentLoader : MonoBehaviour
         SceneManager.SetActiveScene(targetScene);
 
         OnEnvironmentReady?.Invoke();
+        yield return null;
+
+        if (VRFader.Instance != null)
+        {
+            yield return VRFader.Instance.StartCoroutine(VRFader.Instance.Fade(0f, 1f));
+        }
     }
 
     private string GetSceneNameForLevel(Level level)
@@ -72,5 +87,21 @@ public class EnvironmentLoader : MonoBehaviour
     public void LoadSceneByName(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
+    }
+
+    public void LoadMainMenuScene()
+    {
+        StartCoroutine(LoadMenu());
+    }
+
+    private IEnumerator LoadMenu()
+    {
+        AsyncOperation menuLoad = SceneManager.LoadSceneAsync("MainMenu");
+        while (menuLoad != null && !menuLoad.isDone)
+        {
+            yield return null;
+        }
+
+        VRFader.Instance?.RefreshMainCamera();
     }
 }

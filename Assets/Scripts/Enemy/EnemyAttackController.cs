@@ -1,6 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using static Oculus.Interaction.Context;
 
 public class EnemyAttackController : MonoBehaviour
 {
@@ -11,10 +14,17 @@ public class EnemyAttackController : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Animator animator;
+    [SerializeField] private TextMeshProUGUI outcomeText;
+    [SerializeField] private Image flashImage;
+    [SerializeField] private AudioSource attackSound;
+    [SerializeField] private AudioSource flinchSound;
+    [SerializeField] private AudioSource grrSound;
 
     private string[] fallbackTriggers;
     private string flinchTrigger = "Flinch";
     private string hitTrigger = "Hit";
+
+    private Coroutine activeFlashCoroutine;
 
     private float attackCooldownTime = 5.0f;
     private float chanceAttack = 0.0f; // Chance of ignoring block/interrupt
@@ -28,13 +38,25 @@ public class EnemyAttackController : MonoBehaviour
     private readonly List<EnemyCollision> hitboxes = new List<EnemyCollision>();
     private AttackDefinition[] activeAttacks;
 
+    private static int nextAttackId = 1;
+    private int currentAttackId = -1;
+    private bool resolved = false;
+
     public bool canLeave = false;
+
+    private bool isSessionEnded = false;
+    private Coroutine interruptRoutine;
 
     private void Awake()
     {
         if (animator == null)
         {
             animator = GetComponent<Animator>();
+            outcomeText = GameObject.FindWithTag("OutcomeText").GetComponent<TextMeshProUGUI>();
+            flashImage = GameObject.FindWithTag("FlashHurt").GetComponent<Image>();
+
+            EndGame endGame = GameObject.FindWithTag("EndGame").GetComponent<EndGame>();
+            endGame.SetAttackController(this);
         }
     }
 
@@ -101,6 +123,7 @@ public class EnemyAttackController : MonoBehaviour
     public void ChooseAttack()
     {
         if (isAttacking) return;
+        if (isSessionEnded) return;
 
         if (activeAttacks != null && activeAttacks.Length > 0)
         {
@@ -121,6 +144,8 @@ public class EnemyAttackController : MonoBehaviour
     // Play selected attack
     private void StartAttack(AttackDefinition attack)
     {
+        if (isSessionEnded) return;
+
         isAttacking = true;
         attacksSinceInterrupt += 1;
 
@@ -137,6 +162,11 @@ public class EnemyAttackController : MonoBehaviour
         }
 
         ReplaceAttackRoutine(FallbackAttackTimeout(fallbackAttackDuration));
+
+        currentAttackId = nextAttackId++;
+        resolved = false;
+        GetComponent<EnemyMovementController>().StartAttackStep();
+        GameManager.Instance?.BeginAttackWindow(currentAttackId);
     }
 
     // Timer before hitbox is made active
@@ -149,6 +179,7 @@ public class EnemyAttackController : MonoBehaviour
 
         if (!isAttacking) yield break;
 
+        attackSound.Play();
         SetHitboxesActive(attack.hitboxIds, true);
 
         if (attack.hitboxActiveDuration > 0f)
@@ -163,21 +194,35 @@ public class EnemyAttackController : MonoBehaviour
     // If player manages to block an attack, this is called
     public void HandleBlockedAttack()
     {
-        if (!isAttacking) return;
+        if (resolved || currentAttackId < 0 || !isAttacking) return;
+        if (isSessionEnded) return;
 
-        EndAttackCycle();
+        resolved = true;
+        outcomeText.text = "Attack Outcome: " + DefenseOutcome.Blocked;
+        GetComponent<EnemyMovementController>().EndAttackStep();
+        GameManager.Instance?.ResolveAttack(currentAttackId, DefenseOutcome.Blocked);
 
         if (Random.value >= chanceAttack)
         {
             Flinch();
+            StartCoroutine(WaitFlinch());
+        }
+        else
+        {
+            EndAttackCycle();
         }
     }
 
     // If player gets hit, this is called
     public void HandlePlayerHit()
     {
-        if (!isAttacking) return;
+        if (resolved || currentAttackId < 0 || !isAttacking) return;
+        if (isSessionEnded) return;
 
+        resolved = true;
+        outcomeText.text = "Attack Outcome: " + DefenseOutcome.Hit;
+        GetComponent<EnemyMovementController>().EndAttackStep();
+        GameManager.Instance?.ResolveAttack(currentAttackId, DefenseOutcome.Hit);
         EndAttackCycle();
 
         if (!string.IsNullOrEmpty(hitTrigger))
@@ -185,11 +230,20 @@ public class EnemyAttackController : MonoBehaviour
             animator.ResetTrigger(hitTrigger);
             animator.SetTrigger(hitTrigger);
         }
+
+        TriggerFlash();
     }
 
     public void OnAttackAnimationFinished()
     {
-        if (!isAttacking) return;
+        if (resolved || currentAttackId < 0 || !isAttacking) return;
+        if (isSessionEnded) return;
+
+        resolved = true;
+        GetComponent<EnemyMovementController>().EndAttackStep();
+        outcomeText.text = "Attack Outcome: " + DefenseOutcome.Dodged;
+        GameManager.Instance?.ResolveAttack(currentAttackId, DefenseOutcome.Dodged);
+
         EndAttackCycle();
     }
 
@@ -197,13 +251,16 @@ public class EnemyAttackController : MonoBehaviour
     {
         isAttacking = false;
         StopHitboxWindow();
+        GetComponent<EnemyMovementController>().ClearStepOffset();
 
         // Check if its time for interrupt animation
-        if (attacksSinceInterrupt == attacksBeforeInterrupt)
+        if (attacksSinceInterrupt >= attacksBeforeInterrupt)
         {
+            attacksSinceInterrupt = 0;
             animator.SetTrigger("Interrupt");
+            grrSound.Play();
             canLeave = true;
-            StartCoroutine(WaitInterrupt());
+            interruptRoutine = StartCoroutine(WaitInterrupt());
         }
         else
         {
@@ -224,6 +281,9 @@ public class EnemyAttackController : MonoBehaviour
 
     public void Flinch()
     {
+        flinchSound.Play();
+        canLeave = true;
+
         if (!string.IsNullOrEmpty(flinchTrigger))
         {
             animator.ResetTrigger(flinchTrigger);
@@ -281,6 +341,8 @@ public class EnemyAttackController : MonoBehaviour
 
     private void ScheduleNextAttack(float delay)
     {
+        if (isSessionEnded) return;
+
         ReplaceAttackRoutine(CooldownThenAttack(delay));
     }
 
@@ -299,6 +361,14 @@ public class EnemyAttackController : MonoBehaviour
     private IEnumerator WaitInterrupt()
     {
         yield return new WaitForSeconds(3.0f);
+        canLeave = false;
+        ScheduleNextAttack(attackCooldownTime);
+
+    }
+
+    private IEnumerator WaitFlinch()
+    {
+        yield return new WaitForSeconds(1.5f);
         canLeave = false;
         ScheduleNextAttack(attackCooldownTime);
 
@@ -323,5 +393,112 @@ public class EnemyAttackController : MonoBehaviour
             next = (next + 1) % length;
         }
         return next;
+    }
+
+    public void TriggerFlash()
+    {
+        if (activeFlashCoroutine != null)
+        {
+            StopCoroutine(activeFlashCoroutine);
+        }
+
+        activeFlashCoroutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        float startAlpha = flashImage.color.a;
+
+        float elapsed = 0f;
+        while (elapsed < 0.05f)
+        {
+            elapsed += Time.deltaTime;
+            float t = 0.05f > 0f ? Mathf.Clamp01(elapsed / 0.05f) : 1f;
+            SetAlpha(Mathf.Lerp(startAlpha, 0.25f, t));
+            yield return null;
+        }
+        SetAlpha(0.25f);
+
+        elapsed = 0f;
+        while (elapsed < 0.05f)
+        {
+            elapsed += Time.deltaTime;
+            float t = 0.05f > 0f ? Mathf.Clamp01(elapsed / 0.05f) : 1f;
+            SetAlpha(Mathf.Lerp(0.25f, 0f, t));
+            yield return null;
+        }
+        SetAlpha(0f);
+
+        activeFlashCoroutine = null;
+    }
+
+    private void SetAlpha(float alpha)
+    {
+        Color c = flashImage.color;
+        c.a = Mathf.Clamp01(alpha);
+        flashImage.color = c;
+    }
+
+    public void EndAttacks()
+    {
+        if (isSessionEnded) return;
+        isSessionEnded = true;
+
+        isAttacking = false;
+        resolved = true;
+        currentAttackId = -1;
+        canLeave = false;
+
+        if (attackRoutine != null)
+        {
+            StopCoroutine(attackRoutine);
+            attackRoutine = null;
+        }
+
+        if (interruptRoutine != null)
+        {
+            StopCoroutine(interruptRoutine);
+            interruptRoutine = null;
+        }
+
+        StopHitboxWindow();
+
+        EnemyMovementController movement = GetComponent<EnemyMovementController>();
+        if (movement != null)
+        {
+            movement.EndAttackStep();
+            movement.ClearStepOffset();
+        }
+
+        if (attackSound != null && attackSound.isPlaying)
+        {
+            attackSound.Stop();
+        }
+
+        if (animator != null && activeAttacks != null)
+        {
+            if (animator != null && activeAttacks != null)
+            {
+                for (int i = 0; i < activeAttacks.Length; i++)
+                {
+                    if (!string.IsNullOrEmpty(activeAttacks[i].animationTrigger))
+                    {
+                        animator.ResetTrigger(activeAttacks[i].animationTrigger);
+                    }
+                }
+            }
+        }
+    }
+
+    public void ResetForNewRound()
+    {
+        isSessionEnded = false;
+        attacksSinceInterrupt = 0;
+        prevAttack = -1;
+        currentAttackId = -1;
+        resolved = false;
+        isAttacking = false;
+        canLeave = false;
+        SetAllHitboxesActive(false);
     }
 }

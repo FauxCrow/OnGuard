@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class EnemySpawner : MonoBehaviour
 {
@@ -62,6 +63,10 @@ public class EnemySpawner : MonoBehaviour
 
         Transform targetSpawn = spawnPoint != null ? spawnPoint : transform;
         GameObject spawnedEnemy = Instantiate(profile.enemyPrefab, targetSpawn.position, targetSpawn.rotation);
+
+        Scene targetScene = SceneManager.GetSceneByName("FightScene");
+        SceneManager.MoveGameObjectToScene(spawnedEnemy, targetScene);
+
         hasSpawned = true;
 
         EnemyAttackController attackController = spawnedEnemy.GetComponent<EnemyAttackController>();

@@ -96,6 +96,12 @@ public class MenuSettings : MonoBehaviour
         environmentLoader.LoadFightAndEnvironment("FightScene", targetLevel);
     }
 
+    public void SetScreen(TextMeshProUGUI textUI)
+    {
+        screenUI = textUI;
+        UpdateScreen();
+    }
+
     public void UpdateScreen()
     {
         Debug.Log("Updating Screen.");

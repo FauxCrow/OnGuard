@@ -35,6 +35,10 @@ TagManager:
   - Forearm
   - SamplesInfoPanel
   - EnemyTarget
+  - OutcomeText
+  - FlashHurt
+  - EndGame
+  - GameManager
   layers:
   - Default
   - TransparentFX

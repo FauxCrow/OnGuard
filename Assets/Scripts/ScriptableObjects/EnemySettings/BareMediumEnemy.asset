@@ -18,19 +18,19 @@ MonoBehaviour:
     hitboxIds:
     - LeftForearm
     - LeftHand
-    hitboxStartDelay: 0.35
-    hitboxActiveDuration: 0.6
+    hitboxStartDelay: 0.33
+    hitboxActiveDuration: 0.78
   - animationTrigger: RightPunch
     hitboxIds:
     - RightForearm
     - RightHand
-    hitboxStartDelay: 0.25
-    hitboxActiveDuration: 0.55
+    hitboxStartDelay: 0.46
+    hitboxActiveDuration: 0.85
   - animationTrigger: RightElbow
     hitboxIds:
     - RightElbow
-    hitboxStartDelay: 0.5
-    hitboxActiveDuration: 0.7
+    hitboxStartDelay: 0.42
+    hitboxActiveDuration: 1
   attackTriggers:
   - LeftPunch
   - RightPunch
