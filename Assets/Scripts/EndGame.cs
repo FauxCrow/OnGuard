@@ -11,6 +11,7 @@ public class EndGame : MonoBehaviour
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private CanvasGroup fightingCanvasGroup;
     [SerializeField] private GameObject warningText;
+    [SerializeField] private TextMeshProUGUI poseText;
 
     private Coroutine warningRoutine;
 
@@ -83,8 +84,9 @@ public class EndGame : MonoBehaviour
         int blocked = manager.TotalBlocked;
         int dodged = manager.TotalDodged;
         int hit = manager.TotalHit;
+        float totalDefenseTime = manager.TotalDefensiveTimeSeconds;
 
-        performanceText.text = "Final Grade: " + grade + "\nDodged: " + dodged + " | Blocked: " + blocked + " | Hit: " + hit + "\n\nPlease wait as we return to lobby...";
+        performanceText.text = "Final Grade: " + grade + "\nDodged: " + dodged + " | Blocked: " + blocked + " | Hit: " + hit + "\nDefensive Position Time: " + totalDefenseTime.ToString("F1") + "s\n\nPlease wait as we return to lobby...";
 
         canvasGroup.gameObject.SetActive(true);
 

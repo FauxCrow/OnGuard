@@ -26,9 +26,11 @@ public class EnemyMovementController : MonoBehaviour
     private Animator animator;
     private bool isRetreatingToTarget;
     private bool isAttacking;
-    private float currentStepOffset; // Positive = step toward player, Negative = step away from player
-    private float targetStepOffset;
-    private Vector3 previousStepDelta;
+
+    // Tracks actual applied step displacement in world XZ so movement never snaps or double-counts
+    private Vector3 appliedStepOffset = Vector3.zero;
+    private float currentStepScalar = 0f;
+    private float targetStepScalar = 0f;
 
     public bool IsAttacking => isAttacking;
 
@@ -53,65 +55,53 @@ public class EnemyMovementController : MonoBehaviour
     {
         isAttacking = true;
         isRetreatingToTarget = false;
-        targetStepOffset = attackStepDistance;
+        targetStepScalar = attackStepDistance;
     }
 
     public void EndAttackStep()
     {
         isAttacking = false;
-        targetStepOffset = -recoverStepDistance;
+        targetStepScalar = -recoverStepDistance;
     }
 
     public void ClearStepOffset()
     {
         isAttacking = false;
-        targetStepOffset = 0f;
+        targetStepScalar = 0f;
     }
 
     private void Update()
     {
         FacePlayer();
 
+        float dt = Mathf.Max(Time.deltaTime, 0.0001f);
         Vector3 currentPos = FlatXZ(transform.position);
-        Vector3 flatForward = FlatXZ(transform.forward).normalized;
 
-        currentStepOffset = Mathf.MoveTowards(currentStepOffset, targetStepOffset, stepSpeed * Time.deltaTime);
+        // Remove previously applied step offset so base movement and step offset stay cleanly separated
+        Vector3 basePos = currentPos - appliedStepOffset;
+        Vector3 desiredBasePos = basePos;
 
-        Vector3 stepDelta = Vector3.zero;
-        if (player != null && Mathf.Abs(currentStepOffset) > 0.0001f)
-        {
-            Vector3 toPlayerFlat = FlatXZ(player.position) - currentPos;
-            float distToPlayer = toPlayerFlat.magnitude;
-            Vector3 towardPlayerDir = distToPlayer > 0.0001f ? (toPlayerFlat / distToPlayer) : flatForward;
-
-            float maxAllowedForwardStep = Mathf.Max(0f, distToPlayer - playerStopBuffer);
-            float clampedStep = currentStepOffset > 0f
-                ? Mathf.Min(currentStepOffset, maxAllowedForwardStep)
-                : currentStepOffset;
-
-            stepDelta = towardPlayerDir * clampedStep;
-        }
-
-        Vector3 baseMoveDelta = Vector3.zero;
-
-        // Stop moving toward 'target' while attacking so the attack step isn't pulled off-course
+        // Only move toward/away from 'target' when not mid-attack step
         if (!isAttacking && target != null)
         {
             Vector3 targetPos = FlatXZ(target.position);
-            float distToPlayer = player != null ? Vector3.Distance(currentPos, FlatXZ(player.position)) : float.MaxValue;
+            float distToPlayerFromBase = player != null
+                ? Vector3.Distance(basePos, FlatXZ(player.position))
+                : float.MaxValue;
 
-            if (distToPlayer < minDistanceToPlayer)
+            if (distToPlayerFromBase < minDistanceToPlayer)
             {
                 isRetreatingToTarget = true;
             }
 
-            Vector3 toTarget = targetPos - currentPos;
+            Vector3 toTarget = targetPos - basePos;
             float distToTarget = toTarget.magnitude;
 
             if (distToTarget > targetArrivalDistance)
             {
                 Vector3 moveDir = toTarget / distToTarget;
-                baseMoveDelta = moveDir * (moveSpeed * Time.deltaTime);
+                float step = Mathf.Min(moveSpeed * dt, distToTarget);
+                desiredBasePos = basePos + moveDir * step;
             }
             else
             {
@@ -119,28 +109,55 @@ public class EnemyMovementController : MonoBehaviour
             }
         }
 
-        Vector3 desiredPos = currentPos + baseMoveDelta;
-        if (player != null)
+        // Advance step scalar smoothly
+        currentStepScalar = Mathf.MoveTowards(currentStepScalar, targetStepScalar, stepSpeed * dt);
+
+        // Compute desired step offset from desiredBasePos toward player
+        Vector3 desiredStepOffset = Vector3.zero;
+        if (player != null && Mathf.Abs(currentStepScalar) > 0.0001f)
         {
-            desiredPos = currentPos + baseMoveDelta + (stepDelta - previousStepDelta);
+            Vector3 toPlayer = FlatXZ(player.position) - desiredBasePos;
+            float distToPlayer = toPlayer.magnitude;
+
+            if (distToPlayer > 0.0001f)
+            {
+                Vector3 towardPlayerDir = toPlayer / distToPlayer;
+                float clampedScalar = currentStepScalar;
+
+                if (clampedScalar > 0f)
+                {
+                    float maxForward = Mathf.Max(0f, distToPlayer - playerStopBuffer);
+                    clampedScalar = Mathf.Min(clampedScalar, maxForward);
+                }
+
+                desiredStepOffset = towardPlayerDir * clampedScalar;
+            }
         }
 
-        Vector3 frameDisplacement = desiredPos - currentPos;
-        transform.position += frameDisplacement;
-        previousStepDelta = stepDelta;
+        // Smoothly interpolate appliedStepOffset to avoid directional snapping when player moves
+        appliedStepOffset = Vector3.Lerp(appliedStepOffset, desiredStepOffset, Mathf.Clamp01(stepSpeed * 4f * dt));
 
-        float dt = Mathf.Max(Time.deltaTime, 0.0001f);
-        Vector3 velocity = frameDisplacement / dt;
-        float signedForwardSpeed = Vector3.Dot(velocity, flatForward);
+        Vector3 finalFlatPos = desiredBasePos + appliedStepOffset;
+        Vector3 frameDisplacement = finalFlatPos - currentPos;
 
-        if (Mathf.Abs(signedForwardSpeed) < deadzoneSpeed)
+        transform.position = new Vector3(finalFlatPos.x, transform.position.y, finalFlatPos.z);
+
+        Vector3 flatForward = FlatXZ(transform.forward);
+        if (flatForward.sqrMagnitude > 0.0001f)
         {
-            SetForwardSpeed(0f);
-        }
-        else
-        {
-            float normalizedSpeed = Mathf.Clamp(signedForwardSpeed / Mathf.Max(moveSpeed, 0.01f), -1f, 1f);
-            SetForwardSpeed(normalizedSpeed);
+            flatForward.Normalize();
+            Vector3 velocity = frameDisplacement / dt;
+            float signedForwardSpeed = Vector3.Dot(velocity, flatForward);
+
+            if (Mathf.Abs(signedForwardSpeed) < deadzoneSpeed)
+            {
+                SetForwardSpeed(0f);
+            }
+            else
+            {
+                float normalizedSpeed = Mathf.Clamp(signedForwardSpeed / Mathf.Max(moveSpeed, 0.01f), -1f, 1f);
+                SetForwardSpeed(normalizedSpeed);
+            }
         }
     }
 

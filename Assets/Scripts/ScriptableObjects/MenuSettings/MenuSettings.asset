@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: MenuSettings
   m_EditorClassIdentifier: Assembly-CSharp::SandboxLevelSettings
   environment: 0
-  difficulty: 2
+  difficulty: 0
   weapon: 0

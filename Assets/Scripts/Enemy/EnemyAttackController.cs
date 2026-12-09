@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using static Oculus.Interaction.Context;
 
@@ -11,6 +12,7 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField] private EnemySettings enemySettings;
     [SerializeField] private Difficulty difficulty = Difficulty.EASY;
     [SerializeField] private float fallbackAttackDuration = 1f;
+    [SerializeField] private bool isKnife = false;
 
     [Header("References")]
     [SerializeField] private Animator animator;
@@ -19,6 +21,10 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField] private AudioSource attackSound;
     [SerializeField] private AudioSource flinchSound;
     [SerializeField] private AudioSource grrSound;
+
+    [Header("KnifePositions")]
+    [SerializeField] private GameObject rightKnife;
+    [SerializeField] private GameObject leftKnife;
 
     private string[] fallbackTriggers;
     private string flinchTrigger = "Flinch";
@@ -47,6 +53,8 @@ public class EnemyAttackController : MonoBehaviour
     private bool isSessionEnded = false;
     private Coroutine interruptRoutine;
 
+    public InputAction endAction;
+
     private void Awake()
     {
         if (animator == null)
@@ -58,6 +66,8 @@ public class EnemyAttackController : MonoBehaviour
             EndGame endGame = GameObject.FindWithTag("EndGame").GetComponent<EndGame>();
             endGame.SetAttackController(this);
         }
+
+        endAction.performed += ctx => HandleBlockedAttack();
     }
 
     // Setup enemy difficulty based on menu settings
@@ -153,6 +163,8 @@ public class EnemyAttackController : MonoBehaviour
         {
             animator.ResetTrigger(attack.animationTrigger);
             animator.SetTrigger(attack.animationTrigger);
+
+            SetKnifeDirection(attack.animationTrigger);
         }
 
         StopHitboxWindow();
@@ -167,6 +179,36 @@ public class EnemyAttackController : MonoBehaviour
         resolved = false;
         GetComponent<EnemyMovementController>().StartAttackStep();
         GameManager.Instance?.BeginAttackWindow(currentAttackId);
+    }
+
+    private void SetKnifeDirection(string Trigger)
+    {
+        if (!isKnife) { return; }
+
+        switch (Trigger) {
+            case "LeftPunch":
+                KnifeLeft();
+                break;
+            case "Headbutt":
+                break;
+            case "RightStab":
+            case "FrontStab":
+            default:
+                KnifeRight();
+                break;
+        }
+    }
+
+    private void KnifeLeft()
+    {
+        rightKnife.SetActive(false);
+        leftKnife.SetActive(true);
+    }
+
+    private void KnifeRight()
+    {
+        rightKnife.SetActive(true);
+        leftKnife.SetActive(false);
     }
 
     // Timer before hitbox is made active
@@ -371,7 +413,7 @@ public class EnemyAttackController : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         canLeave = false;
         ScheduleNextAttack(attackCooldownTime);
-
+        EndAttackCycle();
     }
 
     private void ReplaceAttackRoutine(IEnumerator nextRoutine)
